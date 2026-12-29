@@ -1,0 +1,30 @@
+{
+  "name": "@chat/app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/entry.ts",
+  "scripts": {
+    "start": "expo start",
+    "web": "expo start --web",
+    "export:web": "expo export --platform web"
+  },
+  "dependencies": {
+    "@chat/adapter-acp": "workspace:*",
+    "@chat/adapter-responses": "workspace:*",
+    "@chat/core": "workspace:*",
+    "@chat/ui": "workspace:*",
+    "@chat/workbench": "workspace:*",
+    "expo": "58.1.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-native": "0.89.1",
+    "react-native-enriched-markdown": "1.2.0",
+    "react-native-web": "0.22.0"
+  },
+  "devDependencies": {
+    "@ttsc/metro": "0.41.2",
+    "@types/react": "19.3.4",
+    "babel-plugin-react-compiler": "1.0.0"
+  }
+}

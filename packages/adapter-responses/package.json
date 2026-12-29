@@ -1,0 +1,14 @@
+{
+  "name": "@chat/adapter-responses",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/responses-adapter.ts"
+  },
+  "dependencies": {
+    "@chat/core": "workspace:*",
+    "typia": "15.7.0"
+  }
+}

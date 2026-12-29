@@ -1,0 +1,13 @@
+{
+  "name": "@chat/pixel-diff",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/pixel-diff.ts"
+  },
+  "dependencies": {
+    "@chat/native-kernels": "workspace:*"
+  }
+}

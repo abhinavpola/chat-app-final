@@ -1,0 +1,65 @@
+import { StyleSheet } from "react-native";
+import { SANS_FONT } from "./theme-context.tsx";
+
+export const threadListStyles = StyleSheet.create({
+  container: { flex: 1, position: "relative", width: "100%", maxWidth: 760, alignSelf: "center" },
+  messages: { paddingTop: 20, paddingBottom: 28 },
+  scroll: { flex: 1 },
+  content: {
+    width: "100%",
+    maxWidth: 760,
+    alignSelf: "center",
+    paddingTop: 20,
+    paddingBottom: 28,
+    flexGrow: 1,
+  },
+  empty: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 28,
+    gap: 10,
+  },
+  emptyTitle: {
+    fontFamily: SANS_FONT,
+    fontSize: 26,
+    fontWeight: "600",
+    letterSpacing: -0.6,
+    textAlign: "center",
+  },
+  emptySubtitle: {
+    fontFamily: SANS_FONT,
+    fontSize: 14,
+    lineHeight: 21,
+    textAlign: "center",
+    maxWidth: 440,
+    marginBottom: 14,
+  },
+  suggestionsGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    gap: 10,
+    maxWidth: 620,
+    width: "100%",
+  },
+  suggestionCard: {
+    width: 296,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    gap: 3,
+  },
+  suggestionTitle: { fontFamily: SANS_FONT, fontSize: 13, fontWeight: "500" },
+  suggestionDesc: { fontFamily: SANS_FONT, fontSize: 12, lineHeight: 17 },
+  jumpPill: {
+    position: "absolute",
+    bottom: 14,
+    alignSelf: "center",
+    borderWidth: StyleSheet.hairlineWidth,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+  },
+  jumpText: { fontFamily: SANS_FONT, fontSize: 12, fontWeight: "500" },
+});

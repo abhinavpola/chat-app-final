@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "ChatPerf",
+    "slug": "chat-perf",
+    "plugins": ["./with-bridgeless-delegate.js"],
+    "ios": { "bundleIdentifier": "com.chatapp.perf" },
+    "experiments": { "reactCompiler": true }
+  }
+}

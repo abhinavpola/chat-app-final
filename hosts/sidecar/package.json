@@ -1,0 +1,17 @@
+{
+  "name": "@chat/host-sidecar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "build": "zig build --build-file zig/build.zig -Doptimize=ReleaseFast --prefix ../../build"
+  },
+  "exports": {
+    "./client": "./src/client.ts",
+    "./protocol": "./src/protocol.ts"
+  },
+  "dependencies": {
+    "@chat/core": "workspace:*"
+  }
+}

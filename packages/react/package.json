@@ -1,0 +1,22 @@
+{
+  "name": "@chat/react",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./store-hooks": "./src/store-hooks.tsx",
+    "./view-subscription": "./src/view-subscription.ts",
+    "./thread-artifacts": "./src/thread-artifacts.ts",
+    "./message-hooks": "./src/message-hooks.ts",
+    "./thread-hooks": "./src/thread-hooks.ts",
+    "./diff-hooks": "./src/diff-hooks.ts",
+    "./agent-primitives": "./src/agent-primitives.ts"
+  },
+  "dependencies": {
+    "@chat/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

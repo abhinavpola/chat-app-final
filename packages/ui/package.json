@@ -1,0 +1,37 @@
+{
+  "name": "@chat/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./store-hooks": "./src/store-hooks.tsx",
+    "./primitives": "./src/primitives.ts",
+    "./agent-primitives": "./src/agent-primitives.ts",
+    "./deep-link": "./src/deep-link.ts",
+    "./slots": "./src/slots.tsx",
+    "./theme-context": "./src/theme-context.tsx",
+    "./streaming-markdown": {
+      "react-native": "./src/streaming-markdown.native.tsx",
+      "default": "./src/streaming-markdown.tsx"
+    },
+    "./message-items": "./src/message-items.tsx",
+    "./message-row": "./src/message-row.tsx",
+    "./gate-cards": "./src/gate-cards.tsx",
+    "./composer": "./src/composer.tsx",
+    "./thread-list": "./src/thread-list.tsx",
+    "./side-chat-sheet": "./src/side-chat-sheet.tsx"
+  },
+  "dependencies": {
+    "@chat/core": "workspace:*",
+    "@chat/react": "workspace:*",
+    "@legendapp/list": "3.10.0",
+    "@pierre/highlights": "0.7.0",
+    "@pierre/words": "0.3.0",
+    "react-native-enriched-markdown": "1.2.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-native": ">=0.80.0"
+  }
+}

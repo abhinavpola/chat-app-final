@@ -1,0 +1,15 @@
+{
+  "name": "@chat/native-kernels",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "build": "zig build -Doptimize=ReleaseFast --prefix ../../build",
+    "test:zig": "zig build test"
+  },
+  "exports": {
+    "./ffi": "./src/ffi.ts",
+    "./wasm": "./src/wasm.ts"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-ios/
+dist-android/
+build/
+.expo/
+.zig-cache/
+zig-out/
+ios/
+android/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.local
+examples/

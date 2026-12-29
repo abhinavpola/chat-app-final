@@ -1,0 +1,30 @@
+diff --git a/apple/.generated/module.modulemap b/apple/.generated/module.modulemap
+new file mode 100644
+index 0000000000000000000000000000000000000000..b2268ed39253e3c15eca49fad27601ea2e01747a
+--- /dev/null
++++ b/apple/.generated/module.modulemap
+@@ -0,0 +1,6 @@
++module jsi {
++  header "/Users/abhinavpola/projects/chat-app-final/examples/openwebui/ios/Pods/Headers/Public/React-jsi/jsi/jsi.h"
++  header "/Users/abhinavpola/projects/chat-app-final/examples/openwebui/ios/Pods/Headers/Public/React-jsi/jsi/instrumentation.h"
++
++  export *
++}
+diff --git a/apple/Sources/ExpoModulesJSI/Runtime/Values/JavaScriptObject.swift b/apple/Sources/ExpoModulesJSI/Runtime/Values/JavaScriptObject.swift
+index de76b9762d8f3cdd05a68fca7a01e8f1b0af973f..9276a991a0b8d1a7c7b9da1b4232c30e3ce95618 100644
+--- a/apple/Sources/ExpoModulesJSI/Runtime/Values/JavaScriptObject.swift
++++ b/apple/Sources/ExpoModulesJSI/Runtime/Values/JavaScriptObject.swift
+@@ -939,11 +939,12 @@ private func withEncodedValue(
+     defer {
+       expo.destroyValues(slot, 1)
+     }
++    nonisolated(unsafe) let jsSlot = JavaScriptValue.Slot(slot)
+     // The runtime can't be deallocated during a call on its JavaScript thread, so it's borrowed without
+     // a retain.
+     try runtime._withUnsafeGuaranteedRef { runtime in
+       try JavaScriptActor.assumeIsolated {
+-        try encode(JavaScriptValue.Slot(slot), runtime)
++        try encode(jsSlot, runtime)
+       }
+     }
+     body(slot.pointee)

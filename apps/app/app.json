@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Chat Workbench",
+    "slug": "chat-app-final",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "com.chatapp.workbench"
+    },
+    "android": {
+      "package": "com.chatapp.workbench"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "experiments": {
+      "reactCompiler": true
+    }
+  }
+}

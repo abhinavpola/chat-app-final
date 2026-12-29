@@ -1,0 +1,48 @@
+import { StyleSheet } from "react-native";
+
+export const sideChatSheetStyles = StyleSheet.create({
+  sheet: {
+    position: "absolute",
+    right: 16,
+    bottom: 84,
+    width: 360,
+    maxWidth: "90%",
+    height: 380,
+    borderWidth: StyleSheet.hairlineWidth,
+    overflow: "hidden",
+  },
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    gap: 8,
+  },
+  headerText: { flex: 1, gap: 2 },
+  title: { fontSize: 13, fontWeight: "600" },
+  quote: { fontSize: 11.5 },
+  close: { fontSize: 14, fontWeight: "600" },
+  body: { flex: 1 },
+  bodyContent: { padding: 12, gap: 10 },
+  empty: { fontSize: 12.5, lineHeight: 18 },
+  msg: { gap: 6 },
+  footer: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    padding: 10,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
+  input: {
+    flex: 1,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    fontSize: 13,
+  },
+  btn: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 8 },
+  btnText: { color: "#FFFFFF", fontSize: 12, fontWeight: "600" },
+});

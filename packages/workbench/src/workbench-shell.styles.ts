@@ -1,0 +1,68 @@
+import { StyleSheet } from "react-native";
+import { SANS_FONT } from "@chat/ui/theme-context";
+
+export const workbenchShellStyles = StyleSheet.create({
+  shell: { flex: 1, flexDirection: "row", position: "relative" },
+  center: { flex: 1, flexDirection: "column", position: "relative", minWidth: 0 },
+  topBar: {
+    height: 50,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 16,
+    gap: 12,
+  },
+  topBarLeft: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    minWidth: 0,
+    overflow: "hidden",
+  },
+  topBarRight: { flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 0 },
+  iconBtn: { paddingHorizontal: 5, paddingVertical: 3, flexShrink: 0 },
+  iconText: { fontSize: 15 },
+  threadTitle: {
+    fontFamily: SANS_FONT,
+    fontSize: 13.5,
+    fontWeight: "500",
+    letterSpacing: -0.1,
+    flexShrink: 1,
+  },
+  chip: {
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  chipText: { fontFamily: SANS_FONT, fontSize: 12, fontWeight: "500" },
+  usageText: { fontFamily: SANS_FONT, fontSize: 11.5, marginRight: 4 },
+  noThread: { flex: 1, justifyContent: "center", alignItems: "center" },
+  createBtn: { paddingHorizontal: 16, paddingVertical: 9, borderRadius: 10 },
+  createBtnText: { fontFamily: SANS_FONT, fontSize: 13.5, fontWeight: "600" },
+  rightPanelDocked: {
+    width: 440,
+    borderLeftWidth: StyleSheet.hairlineWidth,
+    flexDirection: "column",
+  },
+  rightPanelOverlay: {
+    position: "absolute",
+    top: 50,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    borderLeftWidth: StyleSheet.hairlineWidth,
+    flexDirection: "column",
+  },
+  panelHeader: {
+    height: 50,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 16,
+  },
+  panelTitle: { fontFamily: SANS_FONT, fontSize: 13, fontWeight: "600", letterSpacing: -0.1 },
+});

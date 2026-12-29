@@ -1,0 +1,21 @@
+{
+  "name": "@chat/llm-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "start": "bun run src/cli.ts",
+    "build:aot": "bun compile --aot --trim src/cli.ts --outfile ../../build/bin/llm-simulator"
+  },
+  "exports": {
+    "./server": "./src/simulator-server.ts",
+    "./scenarios": "./src/simulator-scenarios.ts",
+    "./demo-adapter": "./src/demo-adapter.ts",
+    "./perf-history": "./src/perf-history.ts"
+  },
+  "dependencies": {
+    "@chat/adapter-responses": "workspace:*",
+    "@chat/core": "workspace:*"
+  }
+}

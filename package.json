@@ -1,0 +1,72 @@
+{
+  "name": "chat-app-final",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "examples/*",
+    "hosts/*",
+    "tools/*"
+  ],
+  "scripts": {
+    "fmt": "bun fmt --no-script",
+    "fmt:check": "bun fmt --no-script --check",
+    "lint": "bun lint --no-script",
+    "check": "bun check --no-script",
+    "check:compiler": "bun test/check-react-compiler.ts",
+    "test": "bun test packages tools hosts",
+    "build:aot": "bun run --cwd tools/llm-simulator build:aot",
+    "build:zig": "bun run --cwd hosts/sidecar build && bun run --cwd packages/native-kernels build",
+    "bench:aot": "bun bench/bench-aot.ts",
+    "bench:zig": "bun bench/bench-zig.ts",
+    "bench:core": "bun bench/bench-core.ts",
+    "bench:web": "bun run export:web && bun bench/bench-web.ts",
+    "bench:stress": "bun bench/bench-stress.ts",
+    "bench:list": "bun run --cwd apps/perf export:web && bun bench/bench-list.ts",
+    "bench:ios": "bun bench/bench-list.ts --ios",
+    "bench:baseline": "bun bench/bench-loop.ts --record",
+    "bench:compare": "bun bench/bench-loop.ts",
+    "test:e2e": "bun test test/e2e-webview.test.ts",
+    "test:examples": "bun test test/e2e-examples.test.ts",
+    "test:clones": "bun test test/e2e-clones-pixel-diff.test.ts",
+    "test:mobile": "bun test test/e2e-mobile.test.ts",
+    "verify:tla": "bunx tla \"packages/core/tla/*.tla.ts\"",
+    "verify": "bun run fmt:check && bun run lint && bun run check && bun run check:compiler && bun run test && bun run verify:tla",
+    "simulator": "bun run --cwd tools/llm-simulator start",
+    "web": "bun run --cwd apps/app web",
+    "export:web": "bun run --cwd apps/app export:web",
+    "example:openwebui": "bun run --cwd examples/openwebui web",
+    "example:openwebui:export": "bun run --cwd examples/openwebui export:web",
+    "example:librechat": "bun run --cwd examples/librechat web",
+    "example:librechat:export": "bun run --cwd examples/librechat export:web",
+    "example:cursor-agent": "bun run --cwd examples/cursor-agent web",
+    "example:cursor-agent:export": "bun run --cwd examples/cursor-agent export:web",
+    "example:perplexity": "bun run --cwd examples/perplexity web",
+    "example:perplexity:export": "bun run --cwd examples/perplexity export:web",
+    "example:slack-ai": "bun run --cwd examples/slack-ai web",
+    "example:slack-ai:export": "bun run --cwd examples/slack-ai export:web",
+    "example:codex-inbox": "bun run --cwd examples/codex-inbox web",
+    "example:codex-inbox:export": "bun run --cwd examples/codex-inbox export:web",
+    "example:arena-spotlight": "bun run --cwd examples/arena-spotlight web",
+    "example:arena-spotlight:export": "bun run --cwd examples/arena-spotlight export:web",
+    "electron:build": "bun run --cwd hosts/electron build",
+    "electron:dev": "bun run --cwd hosts/electron dev"
+  },
+  "devDependencies": {
+    "@ttsc/unplugin": "0.41.2",
+    "@types/bun": "^1.3.10",
+    "@types/react": "19.3.4",
+    "oxc-transform-react": "0.163.0",
+    "tla": "^0.0.33",
+    "ttsc": "0.41.2",
+    "typescript": "7.1.2"
+  },
+  "dependencies": {
+    "typia": "15.7.0"
+  },
+  "patchedDependencies": {
+    "expo-modules-jsi@58.0.24": "patches/expo-modules-jsi@58.0.24.patch"
+  }
+}

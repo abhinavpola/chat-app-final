@@ -1,0 +1,22 @@
+{
+  "name": "@chat/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./types": "./src/types.ts",
+    "./events": "./src/events.ts",
+    "./contracts": "./src/contracts.ts",
+    "./dag": "./src/dag.ts",
+    "./reducer": "./src/reducer.ts",
+    "./store": "./src/store.ts",
+    "./persistence": "./src/persistence.ts",
+    "./tokens": "./src/tokens.ts",
+    "./invariants": "./src/invariants.ts",
+    "./primitives": "./src/primitives.ts"
+  },
+  "dependencies": {
+    "typia": "15.7.0"
+  }
+}

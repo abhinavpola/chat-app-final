@@ -1,0 +1,52 @@
+import { StyleSheet } from "react-native";
+import { MONO_FONT } from "@chat/ui/theme-context";
+
+export const diffsPanelStyles = StyleSheet.create({
+  root: { flex: 1 },
+  empty: { flex: 1, justifyContent: "center", alignItems: "center", padding: 24, gap: 6 },
+  emptyTitle: { fontSize: 14, fontWeight: "600" },
+  emptyText: { fontSize: 12.5, textAlign: "center", lineHeight: 18 },
+  fileTabs: { maxHeight: 42, borderBottomWidth: StyleSheet.hairlineWidth },
+  fileTabsContent: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+    gap: 6,
+  },
+  fileTab: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 6,
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+  opBadge: { fontFamily: MONO_FONT, fontSize: 11, fontWeight: "700" },
+  fileTabText: { fontFamily: MONO_FONT, fontSize: 11.5 },
+  pathBar: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    gap: 8,
+  },
+  pathText: { fontFamily: MONO_FONT, fontSize: 11.5, flex: 1 },
+  statsRow: { flexDirection: "row", alignItems: "center", gap: 6 },
+  statText: { fontFamily: MONO_FONT, fontSize: 11, fontWeight: "600" },
+  patchScroll: { flex: 1 },
+  patchContent: { paddingVertical: 8 },
+  patchRow: { flexDirection: "row", alignItems: "flex-start", paddingRight: 12 },
+  gutter: {
+    fontFamily: MONO_FONT,
+    fontSize: 11,
+    lineHeight: 20,
+    width: 38,
+    textAlign: "right",
+    paddingRight: 10,
+  },
+  patchLine: { fontFamily: MONO_FONT, fontSize: 12, lineHeight: 20, flex: 1 },
+});

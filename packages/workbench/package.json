@@ -1,0 +1,22 @@
+{
+  "name": "@chat/workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./panel-registry": "./src/panel-registry.ts",
+    "./threads-sidebar": "./src/threads-sidebar.tsx",
+    "./workbench-shell": "./src/workbench-shell.tsx",
+    "./browser-panel": "./src/browser-panel.tsx",
+    "./diffs-panel": "./src/diffs-panel.tsx"
+  },
+  "dependencies": {
+    "@chat/core": "workspace:*",
+    "@chat/ui": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-native": ">=0.80.0"
+  }
+}

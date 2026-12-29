@@ -1,0 +1,14 @@
+{
+  "name": "@chat/adapter-acp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/acp-v2-adapter.ts"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^2.16.1",
+    "@chat/core": "workspace:*"
+  }
+}
