@@ -3,9 +3,14 @@ import type { MessageNode, MessageRole } from "@chat/core/types";
 import { definedValues } from "@chat/core/primitives";
 import typia from "typia";
 
+export type ResponsesInputContentPart =
+  | { readonly type: "input_text"; readonly text: string }
+  | { readonly type: "input_image"; readonly image_url: string }
+  | { readonly type: "input_file"; readonly filename: string; readonly file_data: string };
+
 export type ResponsesInputMessage = {
   readonly role: MessageRole;
-  readonly content: string;
+  readonly content: string | readonly ResponsesInputContentPart[];
 };
 
 type ResponsesWireOutputItem = {
@@ -102,14 +107,31 @@ export function serializeMessagesToResponsesInput(
   for (const node of messages) {
     if (node.status === "streaming") continue;
     const textParts: string[] = [];
+    const attachmentParts: ResponsesInputContentPart[] = [];
     for (const itemId of node.itemOrder) {
       const item = node.items[itemId];
-      if (item !== undefined && item.kind === "text" && item.text.length > 0) {
+      if (item === undefined) continue;
+      if (item.kind === "text" && item.text.length > 0) {
         textParts.push(item.text);
+      } else if (item.kind === "attachment" && item.uri !== undefined && item.uri.length > 0) {
+        if (item.mimeType.startsWith("image/")) {
+          attachmentParts.push({ type: "input_image", image_url: item.uri });
+        } else {
+          attachmentParts.push({
+            type: "input_file",
+            filename: item.name,
+            file_data: item.uri,
+          });
+        }
       }
     }
     const joined = textParts.join("\n");
-    if (joined.length > 0) {
+    if (attachmentParts.length > 0) {
+      const parts: ResponsesInputContentPart[] = [];
+      if (joined.length > 0) parts.push({ type: "input_text", text: joined });
+      parts.push(...attachmentParts);
+      input.push({ role: node.role, content: parts });
+    } else if (joined.length > 0) {
       input.push({ role: node.role, content: joined });
     }
   }

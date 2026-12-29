@@ -186,4 +186,84 @@ describe("@chat/adapter-responses", () => {
 
     expect(events).toEqual([{ type: "error", message: "HTTP 401: invalid api key" }]);
   });
+
+  test("serializes multimodal attachments, dynamic headers, and web_search tools", async () => {
+    let capturedHeaders: Record<string, string> = {};
+    let capturedBody: Record<string, unknown> = {};
+    const mockFetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
+      capturedHeaders = (init?.headers as Record<string, string>) ?? {};
+      capturedBody = JSON.parse(String(init?.body)) as Record<string, unknown>;
+      return new Response(streamFromChunks(["data: [DONE]\n\n"]), {
+        status: 200,
+        headers: { "Content-Type": "text/event-stream" },
+      });
+    }) as typeof globalThis.fetch;
+
+    const adapter = createOpenRouterAdapter({
+      getApiKey: () => "sk-hermes",
+      getHeaders: (req) => ({ "X-Hermes-Session-Id": req.threadId }),
+      getTools: () => [{ type: "web_search_preview" }],
+      getReasoningEffort: () => "medium",
+      fetch: mockFetch,
+    });
+
+    const userMsg: MessageNode = {
+      id: "u2",
+      parentId: null,
+      role: "user",
+      status: "complete",
+      itemOrder: ["u2:text", "u2:img", "u2:pdf"],
+      items: {
+        "u2:text": { kind: "text", id: "u2:text", text: "Summarize these" },
+        "u2:img": {
+          kind: "attachment",
+          id: "u2:img",
+          name: "whiteboard.png",
+          mimeType: "image/png",
+          uri: "data:image/png;base64,AAAA",
+          sizeBytes: 1200,
+        },
+        "u2:pdf": {
+          kind: "attachment",
+          id: "u2:pdf",
+          name: "budget.pdf",
+          mimeType: "application/pdf",
+          uri: "data:application/pdf;base64,BBBB",
+          sizeBytes: 4200,
+        },
+      },
+      externalId: null,
+      errorMessage: null,
+      createdAt: 1,
+    };
+
+    for await (const _ of adapter.run({
+      threadId: "t_family",
+      runId: "r2",
+      modelId: "anthropic/claude-sonnet-4",
+      externalSessionId: null,
+      messages: [userMsg],
+      signal: new AbortController().signal,
+    })) {
+      // consume stream
+    }
+
+    expect(capturedHeaders["X-Hermes-Session-Id"]).toBe("t_family");
+    expect(capturedBody["tools"]).toEqual([{ type: "web_search_preview" }]);
+    expect(capturedBody["reasoning"]).toEqual({ effort: "medium", summary: "auto" });
+    expect(capturedBody["input"]).toEqual([
+      {
+        role: "user",
+        content: [
+          { type: "input_text", text: "Summarize these" },
+          { type: "input_image", image_url: "data:image/png;base64,AAAA" },
+          {
+            type: "input_file",
+            filename: "budget.pdf",
+            file_data: "data:application/pdf;base64,BBBB",
+          },
+        ],
+      },
+    ]);
+  });
 });

@@ -6,6 +6,13 @@ export type ResponsesAdapterConfig = Partial<Pick<ChatAdapter, "id" | "name">> &
   readonly baseUrl: string;
   readonly getApiKey: () => Promise<string | null> | string | null;
   readonly headers?: Readonly<Record<string, string>>;
+  readonly getHeaders?: (
+    request: AdapterRunRequest,
+  ) => Promise<Readonly<Record<string, string>>> | Readonly<Record<string, string>>;
+  readonly getTools?: (request: AdapterRunRequest) => readonly Record<string, unknown>[];
+  readonly getReasoningEffort?: (
+    request: AdapterRunRequest,
+  ) => "low" | "medium" | "high" | undefined;
   readonly fetch?: typeof globalThis.fetch;
   readonly reasoningEffort?: "low" | "medium" | "high";
 };
@@ -25,10 +32,13 @@ export function createResponsesAdapter(config: ResponsesAdapterConfig): ChatAdap
 
     async *run(request: AdapterRunRequest): AsyncIterable<AdapterEvent> {
       const apiKey = await config.getApiKey();
+      const dynamicHeaders =
+        config.getHeaders !== undefined ? await config.getHeaders(request) : {};
       const headers: Record<string, string> = {
         "Content-Type": "application/json",
         Accept: "text/event-stream",
         ...config.headers,
+        ...dynamicHeaders,
       };
       if (apiKey !== null && apiKey.length > 0) {
         headers["Authorization"] = `Bearer ${apiKey}`;
@@ -39,8 +49,13 @@ export function createResponsesAdapter(config: ResponsesAdapterConfig): ChatAdap
         input: serializeMessagesToResponsesInput(request.messages, request.systemPrompt),
         stream: true,
       };
-      if (config.reasoningEffort !== undefined) {
-        body["reasoning"] = { effort: config.reasoningEffort, summary: "auto" };
+      const effort = config.getReasoningEffort?.(request) ?? config.reasoningEffort;
+      if (effort !== undefined) {
+        body["reasoning"] = { effort, summary: "auto" };
+      }
+      const tools = config.getTools?.(request);
+      if (tools !== undefined && tools.length > 0) {
+        body["tools"] = tools;
       }
 
       const response = await fetchFn(config.baseUrl, {

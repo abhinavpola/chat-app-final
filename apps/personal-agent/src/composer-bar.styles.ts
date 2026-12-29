@@ -1,0 +1,128 @@
+import { StyleSheet } from "react-native";
+
+export const composerBarStyles = StyleSheet.create({
+  outer: {
+    paddingHorizontal: 14,
+    paddingTop: 6,
+    paddingBottom: 14,
+  },
+  queueBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 12,
+    borderWidth: 1,
+    marginBottom: 8,
+  },
+  queueText: {
+    fontSize: 12,
+    flex: 1,
+  },
+  card: {
+    borderRadius: 24,
+    borderWidth: 1,
+    paddingHorizontal: 14,
+    paddingTop: 10,
+    paddingBottom: 10,
+    gap: 8,
+    shadowColor: "#1E1A16",
+    shadowOpacity: 0.08,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 4,
+  },
+  attachStrip: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 6,
+  },
+  attachPill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 10,
+    borderWidth: 1,
+  },
+  attachName: {
+    fontSize: 12,
+    fontWeight: "500",
+    maxWidth: 150,
+  },
+  attachRemove: {
+    fontSize: 13,
+    fontWeight: "700",
+  },
+  input: {
+    fontSize: 16,
+    lineHeight: 22,
+    minHeight: 36,
+    maxHeight: 112,
+    paddingVertical: 2,
+    paddingHorizontal: 2,
+  },
+  toolbar: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+  },
+  leftTools: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    flexWrap: "wrap",
+  },
+  plusBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  plusText: {
+    fontSize: 20,
+    lineHeight: 22,
+    fontWeight: "400",
+  },
+  togglePill: {
+    paddingHorizontal: 11,
+    paddingVertical: 7,
+    borderRadius: 999,
+    borderWidth: 1,
+  },
+  toggleText: {
+    fontSize: 12.5,
+    fontWeight: "600",
+  },
+  rightTools: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+  },
+  voiceBtn: {
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 999,
+    borderWidth: 1,
+  },
+  voiceText: {
+    fontSize: 12.5,
+    fontWeight: "600",
+  },
+  sendBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  sendArrow: {
+    fontSize: 17,
+    fontWeight: "700",
+  },
+});

@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Folio",
+    "slug": "personal-agent",
+    "scheme": "folio",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "plugins": ["./with-bridgeless-delegate.js"],
+    "ios": {
+      "bundleIdentifier": "com.personalagent.folio",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Use the microphone for voice notes and live dictation with your personal agent.",
+        "NSSpeechRecognitionUsageDescription": "Transcribe your voice notes into messages for your personal agent.",
+        "NSPhotoLibraryUsageDescription": "Attach photos and screenshots to your conversations.",
+        "NSCameraUsageDescription": "Capture photos or documents to share with your personal agent."
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "experiments": {
+      "reactCompiler": true
+    }
+  }
+}
