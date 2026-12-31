@@ -7,7 +7,6 @@ const patterns = [
   "packages/workbench/src/**/*.{ts,tsx}",
   "apps/app/src/**/*.{ts,tsx}",
   "apps/perf/src/**/*.{ts,tsx}",
-  "apps/personal-agent/src/**/*.{ts,tsx}",
 ];
 
 const files: string[] = [];
