@@ -320,3 +320,107 @@ export function clearGateAndDrain(
     now,
   );
 }
+
+function sanitizeGraphForRestore<G extends RunnableGraph>(graph: G): G {
+  const hasStreamingNodes = Object.values(graph.nodes).some((n) => n.status === "streaming");
+  if (graph.run.status === "idle" && !hasStreamingNodes) return graph;
+  const nextNodes: Record<NodeId, MessageNode> = { ...graph.nodes };
+  if (graph.run.status !== "idle" && graph.run.assistantNode !== undefined) {
+    nextNodes[graph.run.assistantNode.id] = graph.run.assistantNode;
+  }
+  for (const id of Object.keys(nextNodes)) {
+    const node = nextNodes[id]!;
+    if (node.status === "streaming") {
+      nextNodes[id] = { ...node, status: "cancelled" };
+    }
+  }
+  return {
+    ...graph,
+    nodes: nextNodes,
+    run: { status: "idle" },
+  };
+}
+
+function sanitizeThreadForRestore(thread: Thread): Thread {
+  const sanitized = sanitizeGraphForRestore(thread);
+  if (sanitized.pendingGateOrder.length === 0) return sanitized;
+  return { ...sanitized, pendingGates: {}, pendingGateOrder: [] };
+}
+
+export function hydrateAppState(current: AppState, snapshot: AppState): ReduceResult {
+  const effects: Effect[] = [];
+  for (const t of Object.values(current.threads)) {
+    if (t.run.status !== "idle") {
+      effects.push({ type: "ABORT_RUN", threadId: t.id, runId: t.run.runId });
+    }
+  }
+  for (const sc of Object.values(current.sideChats)) {
+    if (sc.run.status !== "idle") {
+      effects.push({ type: "ABORT_SIDE_CHAT_RUN", sideChatId: sc.id, runId: sc.run.runId });
+    }
+  }
+  const threads: Record<string, Thread> = {};
+  for (const id of snapshot.threadOrder) {
+    const t = snapshot.threads[id];
+    if (t !== undefined) {
+      threads[id] = sanitizeThreadForRestore(t);
+    }
+  }
+  const sideChats: Record<string, SideChat> = {};
+  for (const [id, sc] of Object.entries(snapshot.sideChats)) {
+    if (threads[sc.threadId] !== undefined) {
+      sideChats[id] = sanitizeGraphForRestore(sc);
+    }
+  }
+  const threadOrder = snapshot.threadOrder.filter((id) => threads[id] !== undefined);
+  const activeThreadId =
+    snapshot.activeThreadId !== null && threads[snapshot.activeThreadId] !== undefined
+      ? snapshot.activeThreadId
+      : (threadOrder[0] ?? null);
+  return {
+    state: {
+      ...snapshot,
+      threads,
+      threadOrder,
+      activeThreadId,
+      sideChats,
+      seq: Math.max(current.seq, snapshot.seq) + 1,
+    },
+    effects,
+  };
+}
+
+export function restoreThreadToState(
+  state: AppState,
+  thread: Thread,
+  sideChats: readonly SideChat[],
+  index: number,
+  select: boolean,
+): ReduceResult {
+  if (state.threads[thread.id] !== undefined) return { state, effects: [] };
+  const cleanThread = sanitizeThreadForRestore(thread);
+  const nextSideChats: Record<string, SideChat> = { ...state.sideChats };
+  for (const sc of sideChats) {
+    if (sc.threadId === cleanThread.id && nextSideChats[sc.id] === undefined) {
+      nextSideChats[sc.id] = sanitizeGraphForRestore(sc);
+    }
+  }
+  const clamped = Math.max(0, Math.min(index, state.threadOrder.length));
+  const nextOrder = [
+    ...state.threadOrder.slice(0, clamped),
+    cleanThread.id,
+    ...state.threadOrder.slice(clamped),
+  ];
+  return {
+    state: {
+      ...state,
+      threads: { ...state.threads, [cleanThread.id]: cleanThread },
+      threadOrder: nextOrder,
+      activeThreadId:
+        select || state.activeThreadId === null ? cleanThread.id : state.activeThreadId,
+      sideChats: nextSideChats,
+      seq: state.seq + 1,
+    },
+    effects: [],
+  };
+}

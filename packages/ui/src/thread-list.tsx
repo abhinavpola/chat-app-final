@@ -32,6 +32,13 @@ const STARTER_SUGGESTIONS = [
 
 export type ThreadListHandle = Pick<LegendListRef, "scrollToIndex" | "scrollToEnd" | "getState">;
 
+type SavedScrollPosition = {
+  readonly offset: number;
+  readonly followingEnd: boolean;
+};
+
+const threadScrollMemory = new Map<ThreadId, SavedScrollPosition>();
+
 export function ThreadList({
   threadId,
   ref,
@@ -45,6 +52,17 @@ export function ThreadList({
   const { nodeIds, isEmpty, submitPrompt } = useThreadViewport(threadId);
   const list = useRef<LegendListRef | null>(null);
   const [showJump, setShowJump] = useState(false);
+
+  const handleReady = () => {
+    const saved = threadScrollMemory.get(threadId);
+    if (saved !== undefined && !saved.followingEnd) {
+      list.current?.scrollToOffset({ offset: saved.offset, animated: false });
+      setShowJump(true);
+    } else {
+      setShowJump(false);
+    }
+    onReady?.();
+  };
 
   if (isEmpty)
     return (
@@ -62,11 +80,14 @@ export function ThreadList({
               <Pressable
                 key={item.title}
                 onPress={() => submitPrompt(item.prompt)}
-                style={[
+                style={({ pressed }) => [
                   styles.suggestionCard,
                   {
-                    backgroundColor: tokens.colors.bgSurface,
-                    borderColor: tokens.colors.borderSubtle,
+                    backgroundColor: pressed
+                      ? tokens.colors.bgSurfaceHover
+                      : tokens.colors.bgSurface,
+                    borderColor: pressed ? tokens.colors.borderStrong : tokens.colors.borderSubtle,
+                    opacity: pressed ? 0.92 : 1,
                   },
                 ]}
               >
@@ -102,21 +123,33 @@ export function ThreadList({
         maintainScrollAtEnd={{ animated: false }}
         maintainScrollAtEndThreshold={0.05}
         keyboardDismissMode="interactive"
-        onReady={onReady}
+        onReady={handleReady}
         onScroll={() => {
           const state = list.current?.getState();
-          if (state) setShowJump(!state.isFollowingEnd && state.distanceFromEnd > 36);
+          if (state) {
+            const away = !state.isFollowingEnd && state.distanceFromEnd > 36;
+            threadScrollMemory.set(threadId, {
+              offset: state.scroll,
+              followingEnd: !away,
+            });
+            setShowJump(away);
+          }
         }}
       />
       {showJump ? (
         <Pressable
-          onPress={() => void list.current?.scrollToEnd({ animated: true })}
-          style={[
+          onPress={() => {
+            threadScrollMemory.set(threadId, { offset: 0, followingEnd: true });
+            setShowJump(false);
+            void list.current?.scrollToEnd({ animated: true });
+          }}
+          style={({ pressed }) => [
             styles.jumpPill,
             {
-              backgroundColor: tokens.colors.bgElevated,
+              backgroundColor: pressed ? tokens.colors.bgSurfaceHover : tokens.colors.bgElevated,
               borderColor: tokens.colors.borderStrong,
               borderRadius: tokens.radius.pill,
+              opacity: pressed ? 0.85 : 1,
             },
           ]}
         >

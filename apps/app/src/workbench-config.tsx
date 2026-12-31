@@ -3,6 +3,7 @@ import { SafeAreaView } from "react-native";
 import { createAcpV2Adapter } from "@chat/adapter-acp";
 import { createOpenAIResponsesAdapter, createOpenRouterAdapter } from "@chat/adapter-responses";
 import { deserializeAppState, serializeAppState } from "@chat/core/persistence";
+import { createInitialState, reduce } from "@chat/core/reducer";
 import { ChatStore } from "@chat/core/store";
 import type { AdapterOption } from "@chat/ui/primitives";
 import { ChatStoreProvider } from "@chat/ui/store-hooks";
@@ -40,7 +41,23 @@ const adapterChoices: readonly AdapterOption[] = [
     : []),
 ];
 
+function loadInitialWebState() {
+  if (typeof window === "undefined") return undefined;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_STATE_KEY);
+    if (raw === null) return undefined;
+    const parsed = deserializeAppState(raw);
+    if (parsed === null || parsed.threadOrder.length === 0) return undefined;
+    return reduce(createInitialState(), { type: "STATE_HYDRATE", snapshot: parsed }).state;
+  } catch {
+    return undefined;
+  }
+}
+
+const initialState = loadInitialWebState();
+
 const store = new ChatStore({
+  initialState,
   adapters: [
     createShowcaseAdapter(),
     createOpenAIResponsesAdapter({
@@ -93,27 +110,14 @@ export function ChatWorkbenchApp() {
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   useEffect(() => {
-    let hydrated = false;
+    let hydrated = initialState !== undefined;
     void (async () => {
-      const raw = await host.storage.getItem(STORAGE_STATE_KEY);
-      if (raw !== null) {
-        const restored = deserializeAppState(raw);
-        if (restored !== null && restored.threadOrder.length > 0) {
-          // Only hydrate if user hasn't already interacted
-          if (store.getState().seq <= 1) {
-            for (const tid of restored.threadOrder) {
-              const t = restored.threads[tid];
-              if (t !== undefined && store.getState().threads[tid] === undefined) {
-                store.dispatch({
-                  type: "THREAD_CREATE",
-                  threadId: t.id,
-                  title: t.title,
-                  adapterId: t.adapterId,
-                  modelId: t.modelId,
-                  now: t.createdAt,
-                });
-              }
-            }
+      if (!hydrated) {
+        const raw = await host.storage.getItem(STORAGE_STATE_KEY);
+        if (raw !== null) {
+          const restored = deserializeAppState(raw);
+          if (restored !== null && restored.threadOrder.length > 0 && store.getState().seq <= 1) {
+            store.dispatch({ type: "STATE_HYDRATE", snapshot: restored });
           }
         }
       }

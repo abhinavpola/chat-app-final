@@ -25,6 +25,28 @@ export const threadsSidebarStyles = StyleSheet.create({
     justifyContent: "space-between",
   },
   newBtnText: { fontFamily: SANS_FONT, fontSize: 12.5, fontWeight: "500" },
+  searchWrap: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderWidth: StyleSheet.hairlineWidth,
+    paddingHorizontal: 9,
+    height: 32,
+    gap: 6,
+  },
+  searchInput: {
+    flex: 1,
+    fontFamily: SANS_FONT,
+    fontSize: 12.5,
+    paddingVertical: 0,
+  },
+  clearText: { fontSize: 14, paddingHorizontal: 2 },
+  emptySearch: {
+    fontFamily: SANS_FONT,
+    fontSize: 12,
+    textAlign: "center",
+    paddingVertical: 20,
+    paddingHorizontal: 12,
+  },
   list: { flex: 1 },
   listContent: { paddingHorizontal: 8, paddingBottom: 12, gap: 2 },
   item: {

@@ -69,7 +69,11 @@ export function Composer({
                       },
                     ]}
                   />
-                  <Pressable onPress={() => commitQueueEdit(item.id)} hitSlop={6}>
+                  <Pressable
+                    onPress={() => commitQueueEdit(item.id)}
+                    hitSlop={6}
+                    style={({ pressed }) => ({ opacity: pressed ? 0.55 : 1 })}
+                  >
                     <Text style={[styles.queueAction, { color: tokens.colors.accent }]}>Save</Text>
                   </Pressable>
                 </View>
@@ -81,12 +85,20 @@ export function Composer({
                   >
                     {item.text}
                   </Text>
-                  <Pressable onPress={() => startQueueEdit(item.id, item.text)} hitSlop={6}>
+                  <Pressable
+                    onPress={() => startQueueEdit(item.id, item.text)}
+                    hitSlop={6}
+                    style={({ pressed }) => ({ opacity: pressed ? 0.55 : 1 })}
+                  >
                     <Text style={[styles.queueAction, { color: tokens.colors.textMuted }]}>
                       Edit
                     </Text>
                   </Pressable>
-                  <Pressable onPress={() => removeQueueItem(item.id)} hitSlop={6}>
+                  <Pressable
+                    onPress={() => removeQueueItem(item.id)}
+                    hitSlop={6}
+                    style={({ pressed }) => ({ opacity: pressed ? 0.55 : 1 })}
+                  >
                     <Text style={[styles.queueAction, { color: tokens.colors.danger }]}>×</Text>
                   </Pressable>
                 </>
@@ -128,11 +140,13 @@ export function Composer({
               <>
                 <Pressable
                   onPress={() => setPickerOpen((prev) => !prev)}
-                  style={[
+                  style={({ pressed }) => [
                     styles.adapterTrigger,
                     {
-                      backgroundColor: pickerOpen ? tokens.colors.bgSurfaceHover : "transparent",
+                      backgroundColor:
+                        pickerOpen || pressed ? tokens.colors.bgSurfaceHover : "transparent",
                       borderColor: tokens.colors.borderSubtle,
+                      opacity: pressed ? 0.85 : 1,
                     },
                   ]}
                 >
@@ -169,10 +183,15 @@ export function Composer({
                             setPickerOpen(false);
                             setAdapter(adapter);
                           }}
-                          style={[
+                          style={({ pressed }) => [
                             styles.adapterOption,
                             {
-                              backgroundColor: selected ? tokens.colors.accentMuted : "transparent",
+                              backgroundColor: selected
+                                ? tokens.colors.accentMuted
+                                : pressed
+                                  ? tokens.colors.bgSurfaceHover
+                                  : "transparent",
+                              opacity: pressed ? 0.85 : 1,
                             },
                           ]}
                         >
@@ -203,11 +222,12 @@ export function Composer({
             {isRunning ? (
               <Pressable
                 onPress={stop}
-                style={[
+                style={({ pressed }) => [
                   styles.stopBtn,
                   {
                     backgroundColor: tokens.colors.bgSurfaceHover,
                     borderColor: tokens.colors.borderStrong,
+                    opacity: pressed ? 0.72 : 1,
                   },
                 ]}
               >
@@ -220,10 +240,11 @@ export function Composer({
               <Pressable
                 disabled={!canSend}
                 onPress={submit}
-                style={[
+                style={({ pressed }) => [
                   styles.queueBtn,
                   {
                     backgroundColor: canSend ? tokens.colors.accent : tokens.colors.bgSurfaceHover,
+                    opacity: pressed && canSend ? 0.78 : 1,
                   },
                 ]}
               >
@@ -241,10 +262,11 @@ export function Composer({
                 accessibilityLabel="Send"
                 disabled={!canSend}
                 onPress={submit}
-                style={[
+                style={({ pressed }) => [
                   styles.sendCircle,
                   {
                     backgroundColor: canSend ? tokens.colors.accent : tokens.colors.bgSurfaceHover,
+                    opacity: pressed && canSend ? 0.78 : 1,
                   },
                 ]}
               >

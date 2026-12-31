@@ -8,8 +8,10 @@ import {
   createEmptyThread,
   deleteThreadFromState,
   finishGraphRun,
+  hydrateAppState,
   makeMessageNode,
   maybeDrainQueue,
+  restoreThreadToState,
   startThreadTurn,
   stopGraphRun,
   upsertGraphRunItem,
@@ -118,6 +120,18 @@ export function reduce(state: AppState, event: AppEvent): ReduceResult {
 
     case "THREAD_DELETE":
       return deleteThreadFromState(state, event.threadId);
+
+    case "THREAD_RESTORE":
+      return restoreThreadToState(
+        state,
+        event.thread,
+        event.sideChats,
+        event.index,
+        event.select ?? true,
+      );
+
+    case "STATE_HYDRATE":
+      return hydrateAppState(state, event.snapshot);
 
     case "MESSAGE_SUBMIT": {
       const thread = state.threads[event.threadId];

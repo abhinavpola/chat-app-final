@@ -82,7 +82,10 @@ export function MessageRow({
               <View style={styles.editActions}>
                 <Pressable
                   onPress={() => setEditing(false)}
-                  style={[styles.smallBtn, { borderColor: tokens.colors.borderSubtle }]}
+                  style={({ pressed }) => [
+                    styles.smallBtn,
+                    { borderColor: tokens.colors.borderSubtle, opacity: pressed ? 0.65 : 1 },
+                  ]}
                 >
                   <Text style={[styles.smallBtnText, { color: tokens.colors.textSecondary }]}>
                     Cancel
@@ -90,7 +93,10 @@ export function MessageRow({
                 </Pressable>
                 <Pressable
                   onPress={commitEditAndFork}
-                  style={[styles.smallBtn, { backgroundColor: tokens.colors.accent }]}
+                  style={({ pressed }) => [
+                    styles.smallBtn,
+                    { backgroundColor: tokens.colors.accent, opacity: pressed ? 0.78 : 1 },
+                  ]}
                 >
                   <Text style={[styles.smallBtnText, { color: tokens.colors.accentFg }]}>
                     Save & Fork
@@ -176,23 +182,39 @@ export function MessageRow({
             </View>
           ) : null}
 
-          <Pressable onPress={handleCopy} hitSlop={6}>
+          <Pressable
+            onPress={handleCopy}
+            hitSlop={6}
+            style={({ pressed }) => ({ opacity: pressed ? 0.55 : 1 })}
+          >
             <Text style={[styles.actionText, { color: tokens.colors.textMuted }]}>
               {copied ? "Copied" : "Copy"}
             </Text>
           </Pressable>
 
           {isUser ? (
-            <Pressable onPress={startEdit} hitSlop={6}>
+            <Pressable
+              onPress={startEdit}
+              hitSlop={6}
+              style={({ pressed }) => ({ opacity: pressed ? 0.55 : 1 })}
+            >
               <Text style={[styles.actionText, { color: tokens.colors.textMuted }]}>Edit</Text>
             </Pressable>
           ) : (
-            <Pressable onPress={handleReplay} hitSlop={6}>
+            <Pressable
+              onPress={handleReplay}
+              hitSlop={6}
+              style={({ pressed }) => ({ opacity: pressed ? 0.55 : 1 })}
+            >
               <Text style={[styles.actionText, { color: tokens.colors.textMuted }]}>Replay</Text>
             </Pressable>
           )}
 
-          <Pressable onPress={handleOpenSideChat} hitSlop={6}>
+          <Pressable
+            onPress={handleOpenSideChat}
+            hitSlop={6}
+            style={({ pressed }) => ({ opacity: pressed ? 0.55 : 1 })}
+          >
             <Text style={[styles.actionText, { color: tokens.colors.textMuted }]}>Side chat</Text>
           </Pressable>
         </View>

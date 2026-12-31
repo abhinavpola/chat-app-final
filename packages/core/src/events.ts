@@ -12,7 +12,9 @@ import type {
   RunId,
   RunStopReason,
   SessionUsage,
+  SideChat,
   SideChatId,
+  Thread,
   ThreadId,
   TurnIds,
 } from "./types.ts";
@@ -34,6 +36,14 @@ export type AppEvent =
       readonly now: number;
     }
   | { readonly type: "THREAD_DELETE"; readonly threadId: ThreadId }
+  | {
+      readonly type: "THREAD_RESTORE";
+      readonly thread: Thread;
+      readonly sideChats: readonly SideChat[];
+      readonly index: number;
+      readonly select?: boolean;
+    }
+  | { readonly type: "STATE_HYDRATE"; readonly snapshot: AppState }
   | {
       readonly type: "THREAD_SET_EXTERNAL_SESSION";
       readonly threadId: ThreadId;

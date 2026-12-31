@@ -1,7 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import type { AdapterEvent, AdapterRunRequest, ChatAdapter } from "../src/contracts.ts";
 import { getActivePath } from "../src/dag.ts";
+import { checkAppInvariants } from "../src/invariants.ts";
 import { deserializeAppState, serializeAppState } from "../src/persistence.ts";
+import { createInitialState, reduce } from "../src/reducer.ts";
 import { ChatStore } from "../src/store.ts";
 
 describe("ChatStore async runtime", () => {
@@ -149,5 +151,73 @@ describe("ChatStore async runtime", () => {
 
     expect(deserializeAppState("{not json")).toBeNull();
     expect(deserializeAppState('{"threads":{}}')).toBeNull();
+  });
+
+  test("STATE_HYDRATE restores full DAG and sanitizes interrupted streaming runs", () => {
+    let s = reduce(createInitialState(), {
+      type: "THREAD_CREATE",
+      threadId: "t1",
+      title: "Hydrated thread",
+      adapterId: "mock",
+      modelId: "m1",
+      now: 1,
+    }).state;
+    s = reduce(s, {
+      type: "MESSAGE_SUBMIT",
+      threadId: "t1",
+      text: "hello",
+      userNodeId: "u1",
+      assistantNodeId: "a1",
+      runId: "r1",
+      queueItemId: "q1",
+      now: 2,
+    }).state;
+    const saved = deserializeAppState(serializeAppState(s))!;
+    expect(saved.threads["t1"]?.run.status).toBe("running");
+
+    const target = new ChatStore();
+    target.dispatch({ type: "STATE_HYDRATE", snapshot: saved });
+    const hydrated = target.getState();
+    expect(checkAppInvariants(hydrated)).toEqual([]);
+    expect(hydrated.threads["t1"]?.title).toBe("Hydrated thread");
+    expect(hydrated.threads["t1"]?.run.status).toBe("idle");
+    expect(hydrated.threads["t1"]?.nodes["a1"]?.status).toBe("cancelled");
+  });
+
+  test("THREAD_RESTORE restores deleted thread, side chats, and original position", () => {
+    const store = new ChatStore();
+    store.dispatch({
+      type: "THREAD_CREATE",
+      threadId: "t1",
+      title: "First",
+      adapterId: "mock",
+      modelId: "m1",
+      now: 1,
+    });
+    store.dispatch({
+      type: "THREAD_CREATE",
+      threadId: "t2",
+      title: "Second",
+      adapterId: "mock",
+      modelId: "m1",
+      now: 2,
+    });
+    const before = store.getState();
+    const deletedThread = before.threads["t1"]!;
+    const idx = before.threadOrder.indexOf("t1");
+
+    store.dispatch({ type: "THREAD_DELETE", threadId: "t1" });
+    expect(store.getState().threads["t1"]).toBeUndefined();
+
+    store.dispatch({
+      type: "THREAD_RESTORE",
+      thread: deletedThread,
+      sideChats: [],
+      index: idx,
+      select: true,
+    });
+    expect(checkAppInvariants(store.getState())).toEqual([]);
+    expect(store.getState().threadOrder).toEqual(["t2", "t1"]);
+    expect(store.getState().activeThreadId).toBe("t1");
   });
 });

@@ -5,6 +5,7 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
+    "./command-palette": "./src/command-palette.tsx",
     "./panel-registry": "./src/panel-registry.ts",
     "./threads-sidebar": "./src/threads-sidebar.tsx",
     "./workbench-shell": "./src/workbench-shell.tsx",

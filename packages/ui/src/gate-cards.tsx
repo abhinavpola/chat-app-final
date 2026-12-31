@@ -16,6 +16,7 @@ function ElicitationCard({
   const store = useChatStore();
   const { tokens } = useTheme();
   const [formValues, setFormValues] = useState<Record<string, string>>({});
+  const [submitting, setSubmitting] = useState(false);
 
   const properties =
     gate.schema !== null &&
@@ -26,6 +27,8 @@ function ElicitationCard({
   const fieldKeys = Object.keys(properties);
 
   const resolveElicitation = (action: "accept" | "decline" | "cancel") => {
+    if (submitting) return;
+    setSubmitting(true);
     store.dispatch({
       type: "GATE_RESOLVE",
       threadId,
@@ -106,14 +109,22 @@ function ElicitationCard({
 
       <View style={styles.actions}>
         <Pressable
+          disabled={submitting}
           onPress={() => resolveElicitation("decline")}
-          style={[styles.btn, { borderColor: tokens.colors.borderStrong }]}
+          style={({ pressed }) => [
+            styles.btn,
+            { borderColor: tokens.colors.borderStrong, opacity: pressed || submitting ? 0.65 : 1 },
+          ]}
         >
           <Text style={[styles.btnText, { color: tokens.colors.textSecondary }]}>Decline</Text>
         </Pressable>
         <Pressable
+          disabled={submitting}
           onPress={() => resolveElicitation("accept")}
-          style={[styles.btn, { backgroundColor: tokens.colors.accent }]}
+          style={({ pressed }) => [
+            styles.btn,
+            { backgroundColor: tokens.colors.accent, opacity: pressed || submitting ? 0.72 : 1 },
+          ]}
         >
           <Text style={[styles.btnText, { color: tokens.colors.accentFg }]}>Submit</Text>
         </Pressable>
@@ -131,8 +142,11 @@ function PermissionCard({
 }) {
   const store = useChatStore();
   const { tokens } = useTheme();
+  const [submitting, setSubmitting] = useState(false);
 
   const selectOption = (optionId: string) => {
+    if (submitting) return;
+    setSubmitting(true);
     store.dispatch({
       type: "GATE_RESOLVE",
       threadId,
@@ -173,12 +187,14 @@ function PermissionCard({
           return (
             <Pressable
               key={opt.id}
+              disabled={submitting}
               onPress={() => selectOption(opt.id)}
-              style={[
+              style={({ pressed }) => [
                 styles.btn,
                 isAllow
                   ? { backgroundColor: tokens.colors.accent }
                   : { borderColor: tokens.colors.borderStrong },
+                { opacity: pressed || submitting ? 0.7 : 1 },
               ]}
             >
               <Text

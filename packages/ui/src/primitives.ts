@@ -19,6 +19,7 @@ export {
 } from "@chat/react/diff-hooks";
 export { useMessageController } from "@chat/react/message-hooks";
 export {
+  useBackgroundRunsSummary,
   useRightPanelController,
   useThreadListController,
   useThreadSummary,

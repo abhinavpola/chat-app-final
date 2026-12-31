@@ -21,6 +21,7 @@ export function SettingsModal({
   const [openRouterKey, setOpenRouterKey] = useState("");
   const [openAiKey, setOpenAiKey] = useState("");
   const [acpCommand, setAcpCommand] = useState("npx @agentclientprotocol/claude-agent-acp");
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!visible) return;
@@ -35,10 +36,17 @@ export function SettingsModal({
   }, [visible, host]);
 
   const save = async () => {
-    await host.secrets.setSecret(SECRET_OPENROUTER_KEY, openRouterKey.trim());
-    await host.secrets.setSecret(SECRET_OPENAI_KEY, openAiKey.trim());
-    await host.storage.setItem(STORAGE_ACP_COMMAND, acpCommand.trim());
-    onClose();
+    if (saving) return;
+    setSaving(true);
+    try {
+      await host.secrets.setSecret(SECRET_OPENROUTER_KEY, openRouterKey.trim());
+      await host.secrets.setSecret(SECRET_OPENAI_KEY, openAiKey.trim());
+      await host.storage.setItem(STORAGE_ACP_COMMAND, acpCommand.trim());
+      setSaving(false);
+      onClose();
+    } catch {
+      setSaving(false);
+    }
   };
 
   return (
@@ -125,16 +133,26 @@ export function SettingsModal({
 
           <View style={styles.actions}>
             <Pressable
+              disabled={saving}
               onPress={onClose}
-              style={[styles.btn, { borderColor: tokens.colors.borderStrong }]}
+              style={({ pressed }) => [
+                styles.btn,
+                { borderColor: tokens.colors.borderStrong, opacity: pressed || saving ? 0.6 : 1 },
+              ]}
             >
               <Text style={[styles.btnText, { color: tokens.colors.textSecondary }]}>Cancel</Text>
             </Pressable>
             <Pressable
+              disabled={saving}
               onPress={() => void save()}
-              style={[styles.btn, { backgroundColor: tokens.colors.accent }]}
+              style={({ pressed }) => [
+                styles.btn,
+                { backgroundColor: tokens.colors.accent, opacity: pressed || saving ? 0.72 : 1 },
+              ]}
             >
-              <Text style={[styles.btnText, { color: tokens.colors.accentFg }]}>Save</Text>
+              <Text style={[styles.btnText, { color: tokens.colors.accentFg }]}>
+                {saving ? "Saving…" : "Save"}
+              </Text>
             </Pressable>
           </View>
         </View>
